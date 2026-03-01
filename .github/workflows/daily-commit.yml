@@ -1,1 +1,26 @@
+name: DevSync Daily Commit
 
+on:
+  schedule:
+    - cron: '13 2 * * *'   # runs daily at 02:13 UTC
+  workflow_dispatch:
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 24f1001207@ds.study.iitm.ac.in automated update
+        run: |
+          echo "Update run at $(date)" >> devsync-log.txt
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "actions@github.com"
+          git add devsync-log.txt
+          git commit -m "DevSync automated daily commit $(date)" || echo "No changes"
+          git push
